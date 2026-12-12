@@ -1,0 +1,278 @@
+# ============================================================
+# ONLINE QUIZ SYSTEM - CONSOLE BASED
+# ============================================================
+# Project: Major Project
+# Language: Python
+# ============================================================
+
+# -------------------- QUIZ DATA -----------------------------
+
+questions = [
+    {
+        "question": "Which language is mainly used for this project?",
+        "options": {
+            "A": "Java",
+            "B": "Python",
+            "C": "C++",
+            "D": "HTML"
+        },
+        "answer": "B"
+    },
+
+    {
+        "question": "Which data structure stores data in key-value pairs?",
+        "options": {
+            "A": "List",
+            "B": "Tuple",
+            "C": "Dictionary",
+            "D": "Set"
+        },
+        "answer": "C"
+    },
+
+    {
+        "question": "Which keyword is used to define a function in Python?",
+        "options": {
+            "A": "function",
+            "B": "define",
+            "C": "def",
+            "D": "fun"
+        },
+        "answer": "C"
+    },
+
+    {
+        "question": "Which symbol is used for comments in Python?",
+        "options": {
+            "A": "//",
+            "B": "/* */",
+            "C": "#",
+            "D": "--"
+        },
+        "answer": "C"
+    },
+
+    {
+        "question": "Which of the following is a Python data type?",
+        "options": {
+            "A": "int",
+            "B": "integer",
+            "C": "number",
+            "D": "character"
+        },
+        "answer": "A"
+    },
+
+    {
+        "question": "Which function is used to display output in Python?",
+        "options": {
+            "A": "display()",
+            "B": "print()",
+            "C": "show()",
+            "D": "output()"
+        },
+        "answer": "B"
+    },
+
+    {
+        "question": "Which operator is used for exponentiation in Python?",
+        "options": {
+            "A": "^",
+            "B": "//",
+            "C": "**",
+            "D": "%%"
+        },
+        "answer": "C"
+    },
+
+    {
+        "question": "Which keyword is used for a loop that continues while a condition is true?",
+        "options": {
+            "A": "for",
+            "B": "while",
+            "C": "repeat",
+            "D": "loop"
+        },
+        "answer": "B"
+    },
+
+    {
+        "question": "Which method adds an item to the end of a Python list?",
+        "options": {
+            "A": "add()",
+            "B": "insertEnd()",
+            "C": "append()",
+            "D": "push()"
+        },
+        "answer": "C"
+    },
+
+    {
+        "question": "Which function is used to get input from the user in Python?",
+        "options": {
+            "A": "scan()",
+            "B": "read()",
+            "C": "input()",
+            "D": "get()"
+        },
+        "answer": "C"
+    }
+]
+
+
+# -------------------- DISPLAY HEADER -------------------------
+
+def display_header():
+    print("\n" + "=" * 60)
+    print("                 ONLINE QUIZ SYSTEM")
+    print("                  CONSOLE BASED")
+    print("=" * 60)
+
+
+# -------------------- DISPLAY MENU ---------------------------
+
+def display_menu():
+    print("\n" + "-" * 60)
+    print("                         MAIN MENU")
+    print("-" * 60)
+    print("1. Start Quiz")
+    print("2. Exit")
+    print("-" * 60)
+
+
+# -------------------- GET USER ANSWER ------------------------
+
+def get_answer():
+    while True:
+        answer = input("Enter your answer (A/B/C/D): ").strip().upper()
+
+        if answer in ["A", "B", "C", "D"]:
+            return answer
+        else:
+            print("Invalid input! Please enter A, B, C, or D.")
+
+
+# -------------------- DISPLAY QUESTION -----------------------
+
+def display_question(question_number, quiz):
+    print("\n" + "-" * 60)
+    print(f"Question {question_number}")
+    print("-" * 60)
+
+    print(quiz["question"])
+    print()
+
+    for option, value in quiz["options"].items():
+        print(f"{option}. {value}")
+
+
+# -------------------- RUN QUIZ -------------------------------
+
+def run_quiz():
+    score = 0
+    total_questions = len(questions)
+
+    print("\n" + "=" * 60)
+    print("                    QUIZ STARTED")
+    print("=" * 60)
+
+    for number, quiz in enumerate(questions, start=1):
+
+        display_question(number, quiz)
+
+        user_answer = get_answer()
+        correct_answer = quiz["answer"]
+
+        if user_answer == correct_answer:
+            print("✓ Correct answer!")
+            score += 1
+        else:
+            print("✗ Wrong answer!")
+            print(f"The correct answer is: {correct_answer}")
+
+    return score, total_questions
+
+
+# -------------------- DISPLAY RESULT -------------------------
+
+def display_result(score, total_questions):
+    percentage = (score / total_questions) * 100
+
+    print("\n" + "=" * 60)
+    print("                     QUIZ RESULT")
+    print("=" * 60)
+
+    print(f"Total Questions : {total_questions}")
+    print(f"Correct Answers : {score}")
+    print(f"Wrong Answers   : {total_questions - score}")
+    print(f"Score           : {score}/{total_questions}")
+    print(f"Percentage      : {percentage:.2f}%")
+
+    print("-" * 60)
+
+    if percentage >= 90:
+        print("Performance: Excellent! 🏆")
+    elif percentage >= 75:
+        print("Performance: Very Good! ⭐")
+    elif percentage >= 50:
+        print("Performance: Good! 👍")
+    else:
+        print("Performance: Needs Improvement. 📚")
+
+    print("=" * 60)
+
+
+# -------------------- RETRY OPTION ---------------------------
+
+def retry_quiz():
+    while True:
+        choice = input("\nDo you want to retry the quiz? (Y/N): ").strip().upper()
+
+        if choice == "Y":
+            return True
+        elif choice == "N":
+            return False
+        else:
+            print("Invalid input! Please enter Y or N.")
+
+
+# -------------------- MAIN PROGRAM ---------------------------
+
+def main():
+
+    while True:
+
+        display_header()
+        display_menu()
+
+        choice = input("Enter your choice (1/2): ").strip()
+
+        if choice == "1":
+
+            score, total_questions = run_quiz()
+
+            display_result(score, total_questions)
+
+            if retry_quiz():
+                print("\nRestarting the quiz...")
+                continue
+            else:
+                print("\nThank you for using the Online Quiz System!")
+                print("Exiting program...")
+                break
+
+        elif choice == "2":
+
+            print("\nThank you for using the Online Quiz System!")
+            print("Goodbye!")
+            break
+
+        else:
+            print("\nInvalid choice!")
+            print("Please select either 1 or 2.")
+
+
+# -------------------- PROGRAM START -------------------------
+
+if __name__ == "__main__":
+    main()
